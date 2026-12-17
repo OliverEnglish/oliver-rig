@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>oliver@rig — looking for a penpal</title>
+  <meta name="description" content="Oliver, 16, from Manchester, UK — into coding, building PCs and breaking Linux. Looking for a penpal who loves the same things.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%2300ff66'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============================================================
+       tokens
+       ============================================================ */
+    :root {
+      --bg: #000000;
+      --panel: #0d0d10;
+      --panel-2: #09090b;
+      --border: #262626;
+      --border-soft: #19191c;
+      --text: #f2f2f3;
+      --body: #c2c2ca;
+      --muted: #92929c;
+      --dim: #7c7c86;
+      --faint: #5f5f69;
+      --green: #00ff66;
+      --green-soft: rgba(0, 255, 102, 0.08);
+      --green-line: rgba(0, 255, 102, 0.28);
+      --amber: #ffbd2e;
+      --red: #ff6b62;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --wrap: 1040px;
+      --header-h: 62px;
+    }
+
+    /* ============================================================
+       base
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* faint grid fading out from the top */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 0%, transparent 78%);
+    }
+
+    ::selection {
+      background: var(--green);
+      color: #001a0a;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #050506; }
+    ::-webkit-scrollbar-thumb { background: #242428; border-radius: 6px; border: 2px solid #050506; }
+    ::-webkit-scrollbar-thumb:hover { background: #33333a; }
+
+    h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, textarea { font: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      background: var(--green);
+      color: #02130a;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      text-decoration: none;
+      border-radius: 0 0 6px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dim { color: var(--dim); }
+
+    /* ============================================================
+       header
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.78);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: var(--header-h);
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 4px 0;
+    }
+    .brand .at,
+    .brand .dollar { color: var(--green); }
+    .brand .tilde { color: var(--dim); margin: 0 1px; }
+    .brand .dollar { margin-left: 3px; transition: text-shadow 0.2s ease; }
+    .brand:hover .dollar { text-shadow: 0 0 14px rgba(0, 255, 102, 0.85); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .nav a.active {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: rgba(0, 255, 102, 0.18);
+    }
+
+    /* ============================================================
+       hero
+       ============================================================ */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: clamp(54px, 8.5vw, 92px) 0 clamp(66px, 9vw, 108px);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(980px, 130vw);
+      height: 620px;
+      background: radial-gradient(ellipse at center, rgba(0, 255, 102, 0.085), transparent 66%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 9px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 7px 14px;
+      border: 1px solid rgba(0, 255, 102, 0.24);
+      background: rgba(0, 255, 102, 0.045);
+      border-radius: 999px;
+      color: var(--green);
+      max-width: 100%;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .status-extra { color: var(--muted); }
+    .status-sep { color: var(--faint); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.45); opacity: 1; }
+      50% { box-shadow: 0 0 0 5px rgba(0, 255, 102, 0); opacity: 0.7; }
+    }
+
+    /* terminal window */
+    .term {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6);
+      text-align: left;
+      font-family: var(--mono);
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #0a0a0c;
+      border-bottom: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+    .dots { display: flex; gap: 6px; flex-shrink: 0; }
+    .dots i {
+      display: block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #222226;
+      border: 1px solid #2f2f35;
+    }
+    .term-title {
+      flex: 1;
+      text-align: center;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .term-meta { flex-shrink: 0; color: var(--faint); white-space: nowrap; }
+
+    .hero-term {
+      max-width: 760px;
+      margin: 28px auto 0;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), 0 0 80px rgba(0, 255, 102, 0.045);
+    }
+    .term-body {
+      padding: 22px 24px 24px;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.85;
+      color: #d6d6dc;
+    }
+    .t-prompt { color: var(--green); font-weight: 600; margin-right: 6px; }
+    .t-cmd { color: #ffffff; }
+    .t-out {
+      color: #b8b8c1;
+      padding-left: 1.15em;
+      text-indent: -1.15em;
+    }
+    .t-arrow { color: var(--green); opacity: 0.75; margin-right: 6px; }
+    .t-line { overflow-wrap: anywhere; }
+
+    .cursor {
+      display: inline-block;
+      width: 0.62em;
+      height: 1.08em;
+      margin-left: 2px;
+      vertical-align: -0.18em;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.55);
+      animation: blink 1.05s steps(1, end) infinite;
+    }
+    .cursor-sm { width: 0.55em; height: 1em; margin-left: 4px; vertical-align: -0.14em; }
+
+    @keyframes blink {
+      0%, 48% { opacity: 1; }
+      49%, 100% { opacity: 0; }
+    }
+
+    .js .hero-term .t-line { opacity: 0; }
+    .js .hero-term.booted .t-line {
+      animation: line-in 0.24s ease-out forwards;
+      animation-delay: var(--d, 0ms);
+    }
+    @keyframes line-in {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero h1 {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: clamp(1.55rem, 4.1vw, 2.8rem);
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      max-width: 900px;
+      margin: 36px auto 0;
+      text-wrap: balance;
+    }
+    .hero h1 .hl { color: var(--green); }
+
+    .hero-sub {
+      margin: 20px auto 0;
+      max-width: 620px;
+      color: #a4a4ae;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      padding: 14px 22px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--green);
+      color: #02130a;
+      border-color: var(--green);
+    }
+    .btn-primary:hover {
+      background: #4dff90;
+      border-color: #4dff90;
+      box-shadow: 0 0 30px rgba(0, 255, 102, 0.28);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      box-shadow: none;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      color: var(--green);
+      border-color: rgba(0, 255, 102, 0.45);
+      background: rgba(0, 255, 102, 0.05);
+    }
+
+    .hero-jump {
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .hero-jump span { color: var(--muted); transition: color 0.18s ease; }
+    .hero-jump:hover { color: var(--text); }
+    .hero-jump:hover span { color: var(--green); }
+
+    /* ============================================================
+       sections
+       ============================================================ */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: clamp(70px, 8.5vw, 108px) 0;
+    }
+    #about, #rig, #ad, #reply { scroll-margin-top: 80px; }
+    #main { scroll-margin-top: 0; }
+
+    .sec-head {
+      margin-bottom: clamp(28px, 3.8vw, 42px);
+      max-width: 760px;
+    }
+    .sec-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+    .sec-kicker .slash { color: var(--green); }
+    .sec-kicker .num { color: var(--faint); }
+    .sec-kicker .path { color: #d9d9df; }
+    .sec-head h2 {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: clamp(1.42rem, 2.9vw, 2.05rem);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+    .sec-lead {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+
+    /* reveal on scroll */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition-delay: var(--delay, 0ms);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ============================================================
+       about cards
+       ============================================================ */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cards .card:nth-child(2) { --delay: 70ms; }
+    .cards .card:nth-child(3) { --delay: 140ms; }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 22px 20px;
+      background: linear-gradient(180deg, #0e0e12 0%, #0b0b0e 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: opacity 0.55s ease, transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 102, 0.55), transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .card:hover {
+      border-color: #3a3a42;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    .card:hover::before { opacity: 1; }
+    /* keep the reveal transform behaviour intact while animating in */
+    .js .card.reveal:not(.in) { transform: translateY(12px); }
+    .js .card.reveal.in:hover { transform: translateY(-3px); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+    .card-idx { color: var(--green); }
+    .card-tag { color: var(--faint); }
+
+    .card h3 {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .card p {
+      flex-grow: 1;
+      margin-bottom: 20px;
+      color: #b2b2bb;
+      font-size: 14.5px;
+      line-height: 1.72;
+      max-width: 64ch;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.2;
+      color: #9a9aa4;
+      background: var(--panel-2);
+      border: 1px solid #202024;
+      padding: 5px 7px;
+      border-radius: 4px;
+    }
+
+    /* ============================================================
+       rig / neofetch
+       ============================================================ */
+    .rig-window {
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+    }
+    .neofetch {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 34px;
+      align-items: center;
+      padding: 30px 32px;
+      font-family: var(--mono);
+    }
+    .ascii {
+      margin: 0;
+      width: fit-content;
+      max-width: 100%;
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.24;
+      white-space: pre;
+      text-shadow: 0 0 20px rgba(0, 255, 102, 0.28);
+      user-select: none;
+      overflow: hidden;
+    }
+    .nf-user {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .nf-user .at { color: var(--green); }
+    .nf-rule {
+      color: #34343b;
+      letter-spacing: -0.04em;
+      user-select: none;
+      margin-bottom: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .nf-rows {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr);
+      column-gap: 14px;
+      row-gap: 7px;
+      font-size: 12.8px;
+      line-height: 1.55;
+    }
+    .nf-rows dt {
+      color: var(--green);
+      font-weight: 600;
+      opacity: 0.92;
+    }
+    .nf-rows dd {
+      color: #c2c2ca;
+      overflow-wrap: anywhere;
+    }
+    .nf-rows .nf-strong dd { color: #ffffff; }
+    .nf-colors {
+      display: flex;
+      gap: 6px;
+      margin-top: 18px;
+    }
+    .nf-colors i {
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--c);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .rig-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding: 12px 24px;
+      background: #0a0a0c;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .rig-note .t-arrow { margin-right: 4px; }
+    .rig-note .rig-tag { color: var(--faint); }
+
+    /* ============================================================
+       ad / file window
+       ============================================================ */
+    .file-window {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(0, 255, 102, 0.05) 0%, rgba(12, 12, 15, 0) 170px),
+        #0c0c0f;
+      border: 1px solid rgba(0, 255, 102, 0.32);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(0, 255, 102, 0.04),
+        0 30px 90px rgba(0, 0, 0, 0.65),
+        0 0 80px rgba(0, 255, 102, 0.055);
+    }
+    .file-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      background: rgba(0, 255, 102, 0.045);
+      border-bottom: 1px solid rgba(0, 255, 102, 0.18);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .file-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: #ffffff;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-name .glyph { color: var(--green); flex-shrink: 0; }
+    .file-name .file-path { color: var(--faint); font-weight: 400; }
+    .file-badge {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .file-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
+    }
+
+    .file-body {
+      padding: clamp(22px, 4.2vw, 46px) clamp(18px, 4.2vw, 46px) clamp(26px, 4.2vw, 40px);
+    }
+    .doc-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px 22px;
+      padding-bottom: 22px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid #1c1c20;
+    }
+    .doc-meta dt {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 5px;
+    }
+    .doc-meta dd {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e8e8ec;
+      overflow-wrap: anywhere;
+    }
+
+    .doc-content { max-width: 750px; }
+    .doc-title {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: clamp(1.22rem, 2.5vw, 1.72rem);
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 24px;
+      text-wrap: balance;
+    }
+    .doc-title .md { color: var(--green); margin-right: 8px; }
+    .doc-content p {
+      color: var(--body);
+      font-size: 15.5px;
+      line-height: 1.78;
+      margin-bottom: 17px;
+    }
+    .doc-content p strong { color: #ffffff; font-weight: 600; }
+    .doc-lead {
+      font-family: var(--mono);
+      font-size: 13.5px !important;
+      line-height: 1.7 !important;
+      color: #e9e9ee !important;
+      margin-bottom: 18px !important;
+    }
+    .doc-lead .t-arrow { margin-right: 6px; }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #ffffff;
+      margin: 30px 0 8px;
+    }
+    .q-head .md { color: var(--green); }
+    .questions {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      border-top: 1px solid #1c1c20;
+    }
+    .questions li {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 12px;
+      padding: 17px 0;
+      border-bottom: 1px solid #1c1c20;
+    }
+    .q-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--green);
+      padding-top: 2px;
+    }
+    .q-title {
+      display: block;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .q-body p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: #a9a9b3;
+    }
+
+    .signoff {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #1c1c20;
+    }
+    .signoff-name {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px !important;
+    }
+    .signoff-meta {
+      font-family: var(--mono);
+      font-size: 12px !important;
+      line-height: 1.7 !important;
+      color: var(--dim) !important;
+      margin-bottom: 0 !important;
+    }
+    .signoff-meta a {
+      color: var(--green);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0, 255, 102, 0.3);
+    }
+    .signoff-meta a:hover { border-bottom-color: var(--green); }
+
+    .file-eof {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed #202024;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--dim);
+    }
+    .file-eof .eof-tag { color: var(--muted); }
+    .file-eof a {
+      margin-left: auto;
+      color: var(--green);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .file-eof a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ============================================================
+       reply
+       ============================================================ */
+    .reply-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .reply-p {
+      color: #b2b2bb;
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 18px;
+      max-width: 460px;
+    }
+    .email-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 18px 16px;
+    }
+    .email-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+    .email-label .slash { color: var(--green); margin-right: 5px; }
+    .email-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .email-addr {
+      font-family: var(--mono);
+      font-size: clamp(12.5px, 2.4vw, 14px);
+      font-weight: 500;
+      color: #ffffff;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+    .email-addr:hover { color: var(--green); }
+    .copy-btn {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--green);
+      background: rgba(0, 255, 102, 0.07);
+      border: 1px solid rgba(0, 255, 102, 0.28);
+      border-radius: 5px;
+      padding: 7px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-btn:hover { background: rgba(0, 255, 102, 0.14); border-color: rgba(0, 255, 102, 0.55); }
+    .copy-btn.copied {
+      background: var(--green);
+      border-color: var(--green);
+      color: #02130a;
+    }
+    .copy-btn.failed {
+      color: var(--amber);
+      border-color: rgba(255, 189, 46, 0.45);
+      background: rgba(255, 189, 46, 0.07);
+    }
+    .email-hint {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .mini-term {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #08080a;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+    .mini-term-head { color: #d6d6dc; margin-bottom: 4px; }
+    .mini-term-head .t-prompt { margin-right: 6px; }
+    .mini-term ul { list-style: none; padding: 0; }
+    .mini-term li {
+      position: relative;
+      padding-left: 1.25em;
+      color: #9d9da6;
+    }
+    .mini-term li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      opacity: 0.7;
+    }
+
+    .form-term { scroll-margin-top: 90px; }
+    .form-body { padding: 20px 22px 22px; }
+    .form-cmd {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .form-cmd .t-prompt { margin-right: 4px; }
+    .form-note {
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 480px;
+    }
+    #reply-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #dedee4;
+    }
+    .field-num { color: var(--green); font-size: 11px; opacity: 0.9; }
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: #08080a;
+      border: 1px solid #242428;
+      border-radius: 6px;
+      color: #f2f2f4;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 11px 12px;
+      caret-color: var(--green);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .field textarea { min-height: 138px; resize: vertical; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #676771; font-size: 12px; opacity: 1; }
+    .field input:hover,
+    .field textarea:hover { border-color: #303036; }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(0, 255, 102, 0.65);
+      background: #090b0a;
+      box-shadow: 0 0 0 3px rgba(0, 255, 102, 0.09);
+    }
+    .field input[aria-invalid="true"],
+    .field textarea[aria-invalid="true"] {
+      border-color: rgba(255, 107, 98, 0.7);
+    }
+    .field input[aria-invalid="true"]:focus,
+    .field textarea[aria-invalid="true"]:focus {
+      box-shadow: 0 0 0 3px rgba(255, 107, 98, 0.1);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .form-actions .btn { padding: 13px 18px; font-size: 13px; }
+
+    .form-output {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #202024;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.85;
+      color: #b8b8c1;
+      min-height: 64px;
+    }
+    .form-output .out-line { overflow-wrap: anywhere; }
+    .form-output .out-line + .out-line { margin-top: 1px; }
+    .form-output .ok { color: var(--green); font-weight: 600; }
+    .form-output .err { color: var(--amber); font-weight: 500; }
+    .form-output .warn { color: var(--amber); opacity: 0.85; }
+    .form-output .note { color: var(--muted); }
+    .form-output .detail { color: #c9c9d1; }
+    .form-output .t-prompt { margin-right: 4px; }
+
+    /* ============================================================
+       footer
+       ============================================================ */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      padding: 30px 0 34px;
+      border-top: 1px solid var(--border-soft);
+      background: #000000;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--dim);
+    }
+    .footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); white-space: nowrap; }
+    .footer-brand .prompt { color: var(--green); }
+    .footer-note { color: var(--dim); }
+    .footer-right { display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-right a { color: var(--muted); text-decoration: none; transition: color 0.18s ease; }
+    .footer-right a:hover { color: var(--green); }
+
+    /* ============================================================
+       responsive
+       ============================================================ */
+    @media (max-width: 940px) {
+      .reply-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .reply-p { max-width: 560px; }
+    }
+
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: minmax(0, 1fr); }
+      .cards .card:nth-child(2) { --delay: 60ms; }
+      .cards .card:nth-child(3) { --delay: 120ms; }
+    }
+
+    @media (max-width: 820px) {
+      .neofetch {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 20px;
+      }
+      .ascii { margin: 0 auto; font-size: 10.5px; }
+      .nf-rule { max-width: 100%; }
+      .doc-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+      .rig-note { padding: 12px 18px; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --header-h: auto; }
+      .wrap { padding: 0 18px; }
+      .header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 11px 18px 9px;
+        row-gap: 4px;
+        gap: 4px 12px;
+      }
+      .nav {
+        width: 100%;
+        gap: 2px;
+        margin-left: -8px;
+        font-size: 12.5px;
+      }
+      .nav a { padding: 6px 8px; }
+      #about, #rig, #ad, #reply { scroll-margin-top: 106px; }
+
+      .term-bar { padding: 9px 12px; gap: 8px; font-size: 11px; }
+      .term-meta { display: none; }
+      .term-body { padding: 18px 16px 20px; font-size: 12.5px; line-height: 1.8; }
+
+      .hero-sub { font-size: 15px; }
+      .hero-actions .btn { width: 100%; max-width: 320px; }
+      .status-pill { font-size: 11.5px; padding: 6px 12px; }
+
+      .card { padding: 20px 18px 18px; }
+      .sec-lead { font-size: 15px; }
+
+      .file-bar { padding: 10px 12px; gap: 8px; font-size: 11px; }
+      .file-name .file-path { display: none; }
+      .file-badge { font-size: 10.5px; }
+      .questions li { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; padding: 15px 0; }
+      .q-num { font-size: 11px; }
+      .q-title { font-size: 15px; }
+      .q-body p { font-size: 14px; }
+      .doc-content p { font-size: 15px; line-height: 1.75; }
+      .file-eof a { margin-left: 0; }
+      .signoff-meta { font-size: 11.5px !important; }
+
+      .form-body { padding: 18px 16px 20px; }
+      .form-output { font-size: 12px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      .form-actions { flex-direction: column; }
+      .form-actions .btn { width: 100%; }
+      .neofetch { padding: 22px 14px; }
+      .nf-rows { grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; font-size: 12px; row-gap: 6px; }
+      .ascii { font-size: 9.5px; }
+      .doc-meta { gap: 12px 14px; }
+      .doc-meta dd { font-size: 11.5px; }
+      .status-extra { display: none; }
+      .status-sep { display: none; }
+    }
+
+    /* ============================================================
+       reduced motion
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+      .js .hero-term .t-line { opacity: 1 !important; transform: none !important; animation: none !important; }
+      .cursor { animation: none !important; opacity: 1 !important; }
+      .status-dot { animation: none !important; }
+      .card:hover, .js .card.reveal.in:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================= header ======================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="oliver at rig, back to top">
+        <span>oliver</span><span class="at">@</span><span>rig</span><span class="tilde">:</span><span>~</span><span class="dollar">$</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about" data-nav="about">~/about</a>
+        <a href="#rig" data-nav="rig">~/rig</a>
+        <a href="#ad" data-nav="ad">~/ad</a>
+        <a href="#reply" data-nav="reply">~/reply</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======================= hero ======================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+
+        <div class="status-pill reveal" aria-label="Current status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>status: looking for penpals</span>
+          <span class="status-sep" aria-hidden="true">/</span>
+          <span class="status-extra">worldwide &middot; replies within 48h</span>
+        </div>
+
+        <div class="term hero-term" aria-label="Terminal introduction">
+          <div class="term-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">oliver@rig: ~ &mdash; zsh</span>
+            <span class="term-meta">80&times;24</span>
+          </div>
+          <div class="term-body">
+            <div class="t-line" style="--d: 80ms;"><span class="t-prompt">$</span><span class="t-cmd">whoami</span></div>
+            <div class="t-line t-out" style="--d: 330ms;"><span class="t-arrow">&gt;</span>oliver &mdash; 16yo student, coder &amp; pc builder</div>
+            <div class="t-line" style="--d: 720ms;"><span class="t-prompt">$</span><span class="t-cmd">location</span></div>
+            <div class="t-line t-out" style="--d: 970ms;"><span class="t-arrow">&gt;</span>manchester, uk (open to international penpals)</div>
+            <div class="t-line" style="--d: 1360ms;"><span class="t-prompt">$</span><span class="t-cmd">status</span></div>
+            <div class="t-line t-out" style="--d: 1610ms;"><span class="t-arrow">&gt;</span>actively looking for tech friends to swap stories &amp; code</div>
+            <div class="t-line" style="--d: 2050ms;"><span class="t-prompt">$</span><span class="cursor" aria-hidden="true"></span></div>
+          </div>
+        </div>
+
+        <h1 id="hero-title" class="reveal">Just looking for someone who loves <span class="hl">coding</span> and building <span class="hl">rigs</span> as much as I do.</h1>
+
+        <p class="hero-sub reveal">I'm Oliver &mdash; 16, from Manchester, UK. I write code after school, build PCs from a mix of new and second-hand parts, and break Linux installs on purpose. If that sounds like your kind of weekend, we'll probably get on.</p>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#ad">read_advertisement()</a>
+        </div>
+
+        <a class="hero-jump reveal" href="#reply">or skip straight to <span>~/reply</span> &rarr;</a>
+
+      </div>
+    </section>
+
+    <!-- ======================= about ======================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-kicker"><span class="slash">//</span><span class="num">01</span><span class="path">~/about</span></p>
+          <h2 id="about-title">Three things I can talk about for hours.</h2>
+          <p class="sec-lead">No fancy resume &mdash; just the stuff I actually do after school, usually instead of sleeping.</p>
+        </div>
+
+        <div class="cards">
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="card-idx">[01]</span>
+              <span class="card-tag">// coding</span>
+            </div>
+            <h3>Coding</h3>
+            <p>I like building small, useful things from scratch &mdash; CLI tools, scripts that fix annoying problems, and the occasional web app. I'm not chasing hype or fancy frameworks; I just enjoy solving hard problems and understanding how things work under the hood. I try to code every day, usually an hour or two after homework.</p>
+            <ul class="chips" aria-label="Coding topics">
+              <li>python</li>
+              <li>c++</li>
+              <li>html/css/js</li>
+              <li>bash</li>
+              <li>cli tools</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="card-idx">[02]</span>
+              <span class="card-tag">// hardware</span>
+            </div>
+            <h3>PC Building</h3>
+            <p>Putting together custom PCs is my other obsession. I love researching parts, checking compatibility down to the last connector, and that moment when a fresh build POSTs on the first try. I've built a few machines for family and friends, revived some second-hand parts, and I'm always planning the next upgrade &mdash; even when my bank account says no.</p>
+            <ul class="chips" aria-label="PC building topics">
+              <li>part picking</li>
+              <li>bios/post</li>
+              <li>cable management</li>
+              <li>troubleshooting</li>
+              <li>budget builds</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="card-idx">[03]</span>
+              <span class="card-tag">// systems</span>
+            </div>
+            <h3>OS Tinkering</h3>
+            <p>I've installed more operating systems than I can count: Arch, Debian, Fedora, Ubuntu, a curious weekend with NixOS, plus Windows in a dual boot for school. Somewhere along the way I fell in love with virtual machines, because breaking an OS is way more fun when it's contained. I also spend far too long tweaking my terminal and dotfiles.</p>
+            <ul class="chips" aria-label="OS tinkering topics">
+              <li>arch linux</li>
+              <li>debian</li>
+              <li>fedora</li>
+              <li>virtual machines</li>
+              <li>dotfiles</li>
+              <li>zsh + tmux</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= rig ======================= -->
+    <section class="section" id="rig" aria-labelledby="rig-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-kicker"><span class="slash">//</span><span class="num">02</span><span class="path">~/rig</span></p>
+          <h2 id="rig-title">The rig, and the mess behind it.</h2>
+          <p class="sec-lead">A neofetch-style snapshot of what I'm running right now. Ask me about any line of it &mdash; seriously, any line.</p>
+        </div>
+
+        <div class="term rig-window reveal">
+          <div class="term-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">oliver@rig: ~ &mdash; neofetch</span>
+            <span class="term-meta">tty1</span>
+          </div>
+          <div class="neofetch">
+            <pre class="ascii" aria-hidden="true">        .--------------------.
+        |  &gt;_                |
+        |                    |
+        |  oliver@rig        |
+        |  [ boot: ok ]      |
+        |                    |
+        |  (o)  (o)  (o)     |
+        '---------+----------'
+                  |
+          .-------+-------.
+         /                 \
+        '-------------------'</pre>
+            <div class="nf-info">
+              <div class="nf-user">oliver<span class="at">@</span>rig</div>
+              <div class="nf-rule" aria-hidden="true">----------------------------</div>
+              <dl class="nf-rows">
+                <dt>OS</dt>
+                <dd>Arch Linux x86_64 &middot; dual-boot Windows 11 for school</dd>
+                <dt>Host</dt>
+                <dd>RIG-01 &mdash; custom mid-tower, built by me</dd>
+                <dt>CPU</dt>
+                <dd>AMD Ryzen 5 5600X (6C / 12T)</dd>
+                <dt>GPU</dt>
+                <dd>NVIDIA GTX 1660 Super 6GB (bought used, still strong)</dd>
+                <dt>RAM</dt>
+                <dd>16GB DDR4-3200 (2&times;8GB, dual channel)</dd>
+                <dt>Board</dt>
+                <dd>MSI B550-A PRO</dd>
+                <dt>Storage</dt>
+                <dd>512GB NVMe SSD + 1TB HDD (mostly Linux ISOs)</dd>
+                <dt>Display</dt>
+                <dd>24" 1080p @ 144Hz + one tired spare monitor</dd>
+                <dt>Editor</dt>
+                <dd>Neovim (learning) &middot; VS Code for bigger stuff</dd>
+                <dt>Shell</dt>
+                <dd>zsh + tmux</dd>
+                <dt>Langs</dt>
+                <dd>Python &middot; C++ &middot; HTML / CSS / JS &middot; a bit of Bash</dd>
+                <dt>Uptime</dt>
+                <dd>3 years of building &middot; 1.5 years of coding</dd>
+              </dl>
+              <div class="nf-colors" aria-hidden="true">
+                <i style="--c:#1c1c21"></i>
+                <i style="--c:#ff5f56"></i>
+                <i style="--c:#00ff66"></i>
+                <i style="--c:#ffbd2e"></i>
+                <i style="--c:#5ea1ff"></i>
+                <i style="--c:#bd6bff"></i>
+                <i style="--c:#2ee6d6"></i>
+                <i style="--c:#f2f2f2"></i>
+              </div>
+            </div>
+          </div>
+          <div class="rig-note">
+            <span><span class="t-arrow">&gt;</span>want the full part list? it lives in a spreadsheet &mdash; ask and I'll send it over.</span>
+            <span class="rig-tag"># built, not bought</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ad ======================= -->
+    <section class="section" id="ad" aria-labelledby="ad-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-kicker"><span class="slash">//</span><span class="num">03</span><span class="path">~/ad</span></p>
+          <h2 id="ad-title">The advertisement.</h2>
+          <p class="sec-lead">Or: the long version of why you should send me an email. It's the whole reason this page exists.</p>
+        </div>
+
+        <article class="file-window reveal" aria-label="Wanted: penpal advertisement">
+          <div class="file-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="file-name"><span class="glyph" aria-hidden="true">&#9636;</span>WANTED_PENPAL.txt <span class="file-path">~/ad</span></span>
+            <span class="file-badge"><span class="dot" aria-hidden="true"></span>accepting replies</span>
+          </div>
+
+          <div class="file-body">
+            <dl class="doc-meta">
+              <div><dt>from</dt><dd>Oliver, 16</dd></div>
+              <div><dt>based in</dt><dd>Manchester, UK</dd></div>
+              <div><dt>looking for</dt><dd>peers, 14&ndash;19, worldwide</dd></div>
+              <div><dt>reply via</dt><dd>email or ~/reply</dd></div>
+            </dl>
+
+            <div class="doc-content">
+              <h3 class="doc-title"><span class="md" aria-hidden="true">#</span>WANTED: a penpal who codes, builds PCs and breaks Linux</h3>
+
+              <p class="doc-lead"><span class="t-arrow">&gt;</span>Hi, I'm Oliver. Thanks for clicking the ad.</p>
+
+              <p>I'm 16, I live in Manchester, and most of my free time goes into one of three things: writing code, taking my PC apart (and occasionally putting it back together), or installing Linux on hardware that probably wasn't asking for it. I'm not a genius or a &ldquo;10x developer&rdquo; &mdash; I'm just a kid who genuinely loves this stuff and would really like someone to share it with.</p>
+
+              <p>None of my friends at school are into building PCs or messing with operating systems. They're great, we just don't have that in common &mdash; and lately I've realised I'd love a penpal who does. Someone around my age, somewhere in the world, who gets weirdly excited about a clean terminal setup, a successful first boot, or a bug that finally makes sense at 1am.</p>
+
+              <p>We don't have to talk only about tech. Tell me about your city, your music, your terrible school lunches, whatever. But tech is what brought me here, so let's start there. <strong>Here's what I'd genuinely love to know about you:</strong></p>
+
+              <p class="q-head"><span class="md" aria-hidden="true">##</span>Four questions to get us started</p>
+              <ol class="questions">
+                <li>
+                  <span class="q-num" aria-hidden="true">01</span>
+                  <div class="q-body">
+                    <strong class="q-title">Where are you from, and what's life like in your city or town?</strong>
+                    <p>What's the best thing about it? What do people who've never been there always get wrong? And what does an ordinary weekend look like for you?</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="q-num" aria-hidden="true">02</span>
+                  <div class="q-body">
+                    <strong class="q-title">What got you into tech and programming in the first place?</strong>
+                    <p>Was it a game, a YouTube video, a broken laptop, a teacher, or just curiosity? I love origin stories &mdash; especially the messy ones.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="q-num" aria-hidden="true">03</span>
+                  <div class="q-body">
+                    <strong class="q-title">How often do you code or experiment with operating systems?</strong>
+                    <p>Every day after school, weekends only, or in chaotic bursts when an idea won't leave you alone? And which OS are you running right now?</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="q-num" aria-hidden="true">04</span>
+                  <div class="q-body">
+                    <strong class="q-title">What are you working on right now?</strong>
+                    <p>A big project, a half-finished script, a PC you're saving up for, or a Linux install you're trying to survive? I'd love to hear about it &mdash; and I'll tell you about mine.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <p>That's basically it. No interview, no CV required. I'm not looking for someone who already knows everything; I'm looking for someone curious who enjoys figuring things out. If we get along, I'd love to swap code snippets, project screenshots, distro recommendations, PC part lists and the stories behind our worst mistakes. Maybe we could even build something small together one day &mdash; a tiny tool, a game, a weird little website. No pressure, though. A good conversation is already enough.</p>
+
+              <p><strong>P.S.</strong> If you're an adult, I'd rather keep this between teens &mdash; nothing personal. And if your English isn't perfect, please don't worry about it. Mine is fine, and I'm not grading anyone.</p>
+
+              <div class="signoff">
+                <p class="signoff-name">&mdash; Oliver</p>
+                <p class="signoff-meta">Manchester, UK &middot; <a href="#reply">reply via ~/reply</a> &middot; usually answers within 48h</p>
+              </div>
+            </div>
+
+            <div class="file-eof">
+              <span class="eof-tag">EOF</span>
+              <span>&middot; 4 questions &middot; 1 hopeful 16-year-old &middot; no bots, just me</span>
+              <a href="#reply">&rarr; answer the ad</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= reply ======================= -->
+    <section class="section" id="reply" aria-labelledby="reply-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-kicker"><span class="slash">//</span><span class="num">04</span><span class="path">~/reply</span></p>
+          <h2 id="reply-title">Your turn. Tell me something about you.</h2>
+          <p class="sec-lead">Email is the most reliable way to reach me. Or try the terminal below &mdash; just keep in mind it's a demo.</p>
+        </div>
+
+        <div class="reply-grid">
+
+          <div class="reply-info reveal">
+            <p class="reply-p">The best way to reach me is plain old email. No sign-up, no server, no algorithm deciding whether we should talk. Just write to me like a normal person &mdash; links, typos and all.</p>
+
+            <div class="email-box">
+              <p class="email-label"><span class="slash">//</span>send to</p>
+              <div class="email-row">
+                <span class="email-addr" id="email-address" title="Click to select the address">oliver@example-dev.local</span>
+                <button class="copy-btn" type="button" data-copy-email data-label="copy" aria-label="Copy email address to clipboard">copy</button>
+              </div>
+              <p class="email-hint">I check it most evenings after school. Give me a day or two &mdash; I answer everyone who writes something real.</p>
+            </div>
+
+            <div class="mini-term" aria-label="What to include in your message">
+              <p class="mini-term-head"><span class="t-prompt">$</span>cat what_to_send.txt</p>
+              <ul>
+                <li>who you are and roughly where you're from</li>
+                <li>what got you into tech, and what you're into now</li>
+                <li>what you're building, fixing or breaking at the moment</li>
+                <li>a photo of your rig, if you've got one (I'll show you mine)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="term form-term reveal" style="--delay: 80ms;">
+            <div class="term-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="term-title">oliver@rig: ~/reply &mdash; compose</span>
+              <span class="term-meta">demo mode</span>
+            </div>
+            <div class="term-body form-body">
+              <p class="form-cmd"><span class="t-prompt">$</span>./send_message.sh <span class="dim">--demo</span></p>
+              <p class="form-note">Fill in the fields and hit send. This page is static, so the form only logs your message right here &mdash; to actually reach me, copy the email address and send it from your own inbox.</p>
+
+              <form id="reply-form" novalidate>
+                <div class="field">
+                  <label for="name"><span class="field-num">01</span>Name</label>
+                  <input id="name" name="name" type="text" autocomplete="given-name" placeholder="e.g. Sam, or whatever you go by" maxlength="80" required>
+                </div>
+                <div class="field">
+                  <label for="place"><span class="field-num">02</span>Country / Town</label>
+                  <input id="place" name="place" type="text" autocomplete="country-name" placeholder="e.g. Toronto, Canada" maxlength="100" required>
+                </div>
+                <div class="field">
+                  <label for="message"><span class="field-num">03</span>Your message</label>
+                  <textarea id="message" name="message" rows="6" placeholder="Where are you from? What got you into coding or building PCs? What are you working on right now?&#10;&#10;Tell me anything &mdash; I'm genuinely curious." maxlength="3000" required></textarea>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" id="send-btn">send_message()</button>
+                  <button class="btn btn-ghost" type="button" data-copy-email data-label="copy_email()" aria-label="Copy email address to clipboard">copy_email()</button>
+                </div>
+              </form>
+
+              <div class="form-output" id="form-output" role="status" aria-live="polite">
+                <div class="out-line"><span class="t-prompt">$</span><span class="dim">waiting for input</span><span class="cursor cursor-sm" aria-hidden="true"></span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= footer ======================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><span class="prompt">oliver@rig:~$</span><span>exit</span></div>
+      <p class="footer-note">Hand-coded in Manchester. No frameworks, no trackers, no cookies.</p>
+      <div class="footer-right">
+        <span>&copy; 2026 Oliver</span>
+        <a href="#main">back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ------------------------------------------------------------
+         hero terminal boot sequence
+         ------------------------------------------------------------ */
+      var heroTerm = document.querySelector('.hero-term');
+      if (heroTerm) {
+        if (reduceMotion) {
+          heroTerm.classList.add('booted');
+        } else {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              heroTerm.classList.add('booted');
+            });
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------
+         smooth scrolling for in-page links
+         ------------------------------------------------------------ */
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          var hash = link.getAttribute('href');
+          if (!hash || hash === '#') return;
+          var target = document.querySelector(hash);
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+          if (history.replaceState) {
+            try { history.replaceState(null, '', hash); } catch (err) { /* ignore */ }
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------
+         reveal on scroll
+         ------------------------------------------------------------ */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      /* ------------------------------------------------------------
+         active nav link while scrolling
+         ------------------------------------------------------------ */
+      var navLinks = {};
+      document.querySelectorAll('.nav a[data-nav]').forEach(function (link) {
+        navLinks[link.getAttribute('data-nav')] = link;
+      });
+      var watchedSections = ['about', 'rig', 'ad', 'reply']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && watchedSections.length) {
+        var visibleSections = {};
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visibleSections[entry.target.id] = entry.isIntersecting;
+          });
+          var current = null;
+          watchedSections.forEach(function (section) {
+            if (!current && visibleSections[section.id]) current = section.id;
+          });
+          Object.keys(navLinks).forEach(function (id) {
+            navLinks[id].classList.toggle('active', id === current);
+          });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+        watchedSections.forEach(function (section) { navObserver.observe(section); });
+      }
+
+      /* ------------------------------------------------------------
+         copy email address
+         ------------------------------------------------------------ */
+      var emailEl = document.getElementById('email-address');
+      var emailText = emailEl ? emailEl.textContent.trim() : '';
+
+      function selectEmail() {
+        if (!emailEl) return;
+        var range = document.createRange();
+        range.selectNodeContents(emailEl);
+        var selection = window.getSelection();
+        if (!selection) return;
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(
+            function () { return true; },
+            function () { return legacyCopy(text); }
+          );
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        var helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.top = '0';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.focus();
+        helper.select();
+        helper.setSelectionRange(0, helper.value.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(helper);
+        return ok;
+      }
+
+      if (emailEl) {
+        emailEl.addEventListener('click', selectEmail);
+      }
+
+      var copyTimers = new WeakMap();
+      document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyToClipboard(emailText).then(function (ok) {
+            var original = btn.getAttribute('data-label') || 'copy';
+            if (copyTimers.has(btn)) window.clearTimeout(copyTimers.get(btn));
+            btn.textContent = ok ? '[copied]' : '[copy failed]';
+            btn.classList.toggle('copied', ok);
+            btn.classList.toggle('failed', !ok);
+            if (!ok) selectEmail();
+            copyTimers.set(btn, window.setTimeout(function () {
+              btn.textContent = original;
+              btn.classList.remove('copied', 'failed');
+            }, 1900));
+          });
+        });
+      });
+
+      /* ------------------------------------------------------------
+         reply form (demo only — nothing leaves the browser)
+         ------------------------------------------------------------ */
+      var form = document.getElementById('reply-form');
+      var output = document.getElementById('form-output');
+      var sendBtn = document.getElementById('send-btn');
+      var sending = false;
+
+      var fields = {
+        name: document.getElementById('name'),
+        place: document.getElementById('place'),
+        message: document.getElementById('message')
+      };
+      var fieldLabels = {
+        name: 'name',
+        place: 'country / town',
+        message: 'message'
+      };
+
+      function makeLine(text, className) {
+        var line = document.createElement('div');
+        line.className = 'out-line' + (className ? ' ' + className : '');
+        line.textContent = text;
+        return line;
+      }
+
+      function makePromptLine() {
+        var line = document.createElement('div');
+        line.className = 'out-line';
+        var prompt = document.createElement('span');
+        prompt.className = 't-prompt';
+        prompt.textContent = '$';
+        var cursor = document.createElement('span');
+        cursor.className = 'cursor cursor-sm';
+        cursor.setAttribute('aria-hidden', 'true');
+        line.appendChild(prompt);
+        line.appendChild(document.createTextNode(' '));
+        line.appendChild(cursor);
+        return line;
+      }
+
+      function renderOutput(lines) {
+        if (!output) return;
+        output.replaceChildren();
+        lines.forEach(function (item) { output.appendChild(item); });
+      }
+
+      if (form && output) {
+        Object.keys(fields).forEach(function (key) {
+          var el = fields[key];
+          if (!el) return;
+          el.addEventListener('input', function () {
+            if (el.value.trim()) el.removeAttribute('aria-invalid');
+          });
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (sending) return;
+
+          var missing = [];
+          Object.keys(fields).forEach(function (key) {
+            var el = fields[key];
+            if (!el) return;
+            if (!el.value.trim()) {
+              missing.push(key);
+              el.setAttribute('aria-invalid', 'true');
+            } else {
+              el.removeAttribute('aria-invalid');
+            }
+          });
+
+          if (missing.length) {
+            renderOutput([
+              makeLine('[ERR] Please fill in: ' + missing.map(function (k) { return fieldLabels[k]; }).join(', ') + '.', 'err'),
+              makeLine('[HINT] A couple of honest sentences are plenty — no CV needed.', 'note'),
+              makePromptLine()
+            ]);
+            if (fields[missing[0]]) fields[missing[0]].focus();
+            return;
+          }
+
+          var payload = {
+            name: fields.name.value.trim(),
+            place: fields.place.value.trim(),
+            message: fields.message.value.trim()
+          };
+
+          sending = true;
+          sendBtn.disabled = true;
+          sendBtn.textContent = 'sending...';
+          renderOutput([
+            makeLine('[..] Sending message to oliver@example-dev.local ...', 'note')
+          ]);
+
+          window.setTimeout(function () {
+            renderOutput([
+              makeLine('[OK] Message logged to inbox', 'ok'),
+              makeLine('> from: ' + payload.name + ' · ' + payload.place, 'detail'),
+              makeLine('[demo] Nothing left this browser — this page is static.', 'warn'),
+              makeLine("[next] Copy the email address above and send it for real. I'll write back.", 'note'),
+              makePromptLine()
+            ]);
+            form.reset();
+            sending = false;
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'send_message()';
+          }, 650);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
